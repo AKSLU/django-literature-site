@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Новости | Литературный сайт{% endblock %}
+
+{% block content %}
+<h2>Новости</h2>
+{% for news_item in news %}
+    <div class="article">
+        <h3>{{ news_item.title }}</h3>
+        <p><em>{{ news_item.author }}</em> | {{ news_item.published_date }}</p>
+        <p>{{ news_item.body }}</p> 
+    </div>
+{% empty %}
+    <p>Пока нет новостей.</p>
+{% endfor %}
+{% endblock %}

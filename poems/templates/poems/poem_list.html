@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Стихи | Литературный сайт{% endblock %}
+
+{% block content %}
+<h2>Стихи</h2>
+{% for poem in poems %}
+    <div class="poem">
+        <h3>{{ poem.title }}</h3>
+        <p><em>{{ poem.author }}</em></p>
+        <p>{{ poem.text }}</p>  
+    </div>
+{% empty %}
+    <p>Пока нет стихов.</p>
+{% endfor %}
+{% endblock %}
